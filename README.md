@@ -2,7 +2,7 @@
 
 A RAG pipeline and interactive dashboard that map natural-language queries about Indian BIS construction standards to relevant IS codes.
 
-**Project status:** This is a public MVP. There is no live deployment or hosted demo. To try it, run the dashboard locally using the [setup instructions](#environment-setup-and-installation-guide).
+**Project status:** This repository contains only the public MVP. No full version has been deployed, and there is no hosted demo. To try the MVP, run the dashboard locally using the [setup instructions](#environment-setup-and-installation-guide).
 
 ---
 
