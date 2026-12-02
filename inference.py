@@ -1,5 +1,5 @@
 """
-Standalone BIS Hackathon Inference Script
+Standalone BIS RAG inference script
 Deterministic, leakage-free ranking with part/family disambiguation.
 """
 import argparse
@@ -771,7 +771,7 @@ def process_item(item):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="BIS Hackathon Inference")
+    parser = argparse.ArgumentParser(description="BIS RAG inference")
     parser.add_argument("--input", required=True, help="Input JSON with queries")
     parser.add_argument("--output", required=True, help="Output JSON for eval_script.py")
     parser.add_argument("--workers", type=int, default=None, nargs="?", help="Optional worker count. Omit for sequential execution.")

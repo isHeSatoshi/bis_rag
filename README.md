@@ -1,6 +1,8 @@
 # BIS Standards Discovery
 
-A production-ready RAG pipeline with an interactive dashboard that maps natural-language queries about Indian BIS construction standards to the correct IS codes. Achieves **MRR=0.92+** with deterministic ranking and **~1.1 second latency** on public dataset.
+A RAG pipeline and interactive dashboard that map natural-language queries about Indian BIS construction standards to relevant IS codes.
+
+**Project status:** This is a public MVP. There is no live deployment or hosted demo. To try it, run the dashboard locally using the [setup instructions](#environment-setup-and-installation-guide).
 
 ---
 
@@ -26,7 +28,7 @@ Direct natural-language query input with AI-powered ranking and rationale genera
 **Option 2 - Guided Discovery:**
 Click-through category → keyword → standards workflow for structured browsing.
 
-### Hackathon Performance
+### Benchmark Summary
 
 | Metric | Public (10 queries) | Extended (100 queries) | Target |
 |--------|-------------------|---------------------|--------|
@@ -76,7 +78,7 @@ The local server exposes an OpenAI-compatible REST API endpoint on your machine,
 
 ### Step 5: Configure Runtime Values
 
-The inference script already contains production defaults:
+The inference script uses these defaults for local inference:
 - `LM_BASE_URL=http://127.0.0.1:1234`
 - `LM_API_KEY=lmstudio`
 - `LM_MODEL=google/gemma-4-e2b`
@@ -111,7 +113,7 @@ python app.py
 
 Once the application is running, open your web browser and navigate to `http://localhost:8000`. You will see the BIS Standards Discovery dashboard with two search modes: AI Agent Search for natural language queries and Guided Discovery for category-based browsing.
 
-### Step 8: Execute Evaluation in Submission Mode
+### Step 8: Run Batch Inference
 
 Run the inference engine in batch processing mode to evaluate the system on a test dataset.
 
@@ -121,7 +123,7 @@ python inference.py --input test/public_test_set.json --output results.json
 
 This command processes all queries from the input JSON file, performs retrieval, generates AI rationales, and writes results to the output file with the same structure.
 
-### Step 9: Run the Official Evaluation Script
+### Step 9: Run the Evaluation Script
 
 Generate comprehensive performance metrics on your inference results.
 
@@ -212,8 +214,8 @@ Query: "Portland slag cement chemical requirements"
 ```
 bis_rag/
 ├── app.py                    # FastAPI dashboard
-├── inference.py              # ⭐ Submission entry point
-├── eval_script.py            # Official evaluator
+├── inference.py              # Batch inference
+├── eval_script.py            # Evaluation metrics
 ├── requirements.txt         # Dependencies
 ├── uv.lock                   # Locked versions
 ├── README.md
@@ -336,9 +338,9 @@ The system determines final standard ranking through a weighted combination of r
 
 ## Performance Results and Benchmarks
 
-The system has been thoroughly tested and validated against hackathon evaluation criteria. All metrics meet or significantly exceed target thresholds.
+These benchmarks report retrieval accuracy and latency on the public and extended test sets.
 
-### Public Test Set (10 official hackathon queries)
+### Public Test Set (10 queries)
 
 | Metric | Achieved | Target | Status |
 |--------|----------|--------|--------|

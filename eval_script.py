@@ -53,7 +53,7 @@ def evaluate_results(results_file):
     avg_latency = total_latency / total_queries
 
     print("=" * 40)
-    print("   BIS HACKATHON EVALUATION RESULTS")
+    print("   BIS RAG EVALUATION RESULTS")
     print("=" * 40)
     print(f"Total Queries Evaluated : {total_queries}")
     print(f"Hit Rate @3             : {hit_rate_3:.2f}% \t(Target: >80%)")
@@ -64,13 +64,13 @@ def evaluate_results(results_file):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(
-        description="Evaluate RAG Pipeline Results for BIS Hackathon"
+        description="Evaluate BIS RAG pipeline results"
     )
     parser.add_argument(
         "--results",
         type=str,
         required=True,
-        help="Path to the participant's output JSON file",
+        help="Path to the inference output JSON file",
     )
     args = parser.parse_args()
 
